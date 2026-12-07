@@ -1,148 +1,66 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <title>Dienstzeit Dashboard</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>DZE · Countdown</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="bg-blob"></div>
+  <div class="ambient" aria-hidden="true"></div>
 
-  <div class="page-wrapper">
-    <header class="page-header">
-      <h1 class="page-title">
-        Hi, Christian<br>
-        <span class="page-title-line2">
-          Dein persönliches <span class="page-title-accent">Dienstzeit-Dashboard</span>
-        </span>
-      </h1>
+  <main class="dashboard">
+    <header class="intro">
+      <h1>Hi, Christian.</h1>
     </header>
 
-    <!-- Grid nach deiner Skizze -->
-    <section class="dashboard-grid">
-      <!-- Abfindung & BFD – große Kachel links mit zwei Circles -->
-      <article class="card card-abfindung">
-        <h2 class="card-title-sm">Abfindung &amp; BFD-Budget</h2>
-
-        <div class="circle-grid">
-          <!-- Abfindung -->
-          <div class="circle-block">
-            <div class="circle-block-label">Abfindung</div>
-            <div class="circle-wrapper">
-              <svg class="circle" viewBox="0 0 120 120">
-                <defs>
-                  <linearGradient id="circleGradAbf" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%"   stop-color="#22c55e"/>
-                    <stop offset="50%"  stop-color="#22d3ee"/>
-                    <stop offset="100%" stop-color="#6366f1"/>
-                  </linearGradient>
-                </defs>
-
-                <circle class="circle-bg" cx="60" cy="60" r="48" />
-                <circle class="circle-fg circle-fg-abf"
-                        cx="60" cy="60" r="48"
-                        stroke="url(#circleGradAbf)" />
-              </svg>
-
-              <div class="circle-center">
-                <div id="circle-abf-percent" class="circle-percent">0%</div>
-                <div id="circle-abf-amount" class="circle-amount">0,00 €</div>
-              </div>
-            </div>
-            <p class="circle-max">Max: 16.853,35 €</p>
-          </div>
-
-          <!-- BFD-Budget -->
-          <div class="circle-block">
-            <div class="circle-block-label">BFD-Budget</div>
-            <div class="circle-wrapper">
-              <svg class="circle" viewBox="0 0 120 120">
-                <defs>
-                  <linearGradient id="circleGradBfd" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%"   stop-color="#22d3ee"/>
-                    <stop offset="50%"  stop-color="#6366f1"/>
-                    <stop offset="100%" stop-color="#f97316"/>
-                  </linearGradient>
-                </defs>
-
-                <circle class="circle-bg" cx="60" cy="60" r="48" />
-                <circle class="circle-fg circle-fg-bfd"
-                        cx="60" cy="60" r="48"
-                        stroke="url(#circleGradBfd)" />
-              </svg>
-
-              <div class="circle-center">
-                <div id="circle-bfd-percent" class="circle-percent">0%</div>
-                <div id="circle-bfd-amount" class="circle-amount">0,00 €</div>
-              </div>
-            </div>
-            <p class="circle-max">Max: 19.000,00 €</p>
-          </div>
+    <section class="countdown" aria-label="Countdown bis zum Dienstzeitende">
+      <div class="time-group" role="timer">
+        <div class="time-segment">
+          <span id="days" class="time-value">–</span>
+          <span class="time-label">Tage</span>
         </div>
-      </article>
-
-      <!-- Countdown – rechts oben -->
-      <article class="card card-countdown">
-        <h2 class="card-title-sm">Countdown</h2>
-        <div class="time-group">
-          <div class="time-segment">
-            <div id="days" class="time-value">000</div>
-            <div class="time-label">Tage</div>
-          </div>
-          <div class="time-segment">
-            <div id="hours" class="time-value">00</div>
-            <div class="time-label">Stunden</div>
-          </div>
-          <div class="time-segment">
-            <div id="minutes" class="time-value">00</div>
-            <div class="time-label">Minuten</div>
-          </div>
-          <div class="time-segment">
-            <div id="seconds" class="time-value">00</div>
-            <div class="time-label">Sekunden</div>
-          </div>
+        <div class="time-segment">
+          <span id="hours" class="time-value">–</span>
+          <span class="time-label">Stunden</span>
         </div>
-      </article>
-
-      <!-- Heute – rechts unten -->
-      <article class="card card-today">
-        <h2 class="card-title-sm">Heute</h2>
-        <div class="today-main" id="weekday">Donnerstag</div>
-        <div class="today-date" id="date-string">13.11.2025</div>
-        <div class="today-weekend" id="weekend-text">
-          Noch 2 Tage bis zum Wochenende
-        </div>
-      </article>
-    </section>
-
-    <!-- Übergangsgebührnisse – breite Kachel unten -->
-    <article class="card card-ugb">
-      <h2 class="card-title-sm">Übergangsgebührnisse</h2>
-
-      <div class="ugb-row">
-        <div class="ugb-block">
-          <div class="ugb-row-title">75 % – aktueller Stand</div>
-          <div class="progress-bar-ugb">
-            <div id="ugb-75-fill" class="progress-fill-75"></div>
-          </div>
-          <div id="ugb-75-text" class="ugb-text">
-            0,00 € von 127.970,28 €
-          </div>
-        </div>
-
-        <div class="ugb-block">
-          <div class="ugb-row-title">100 % – theoretisch</div>
-          <div class="progress-bar-ugb">
-            <div id="ugb-100-fill" class="progress-fill-100"></div>
-          </div>
-          <div id="ugb-100-text" class="ugb-text">
-            0,00 € von 163.123,74 €
-          </div>
+        <div class="time-segment">
+          <span id="minutes" class="time-value">–</span>
+          <span class="time-label">Minuten</span>
         </div>
       </div>
-    </article>
-  </div>
 
-  <script src="script.js"></script>
+      <div class="service-progress">
+        <div class="progress-heading">
+          <label for="service-progress">Dienstzeit absolviert</label>
+          <span id="progress-percent" aria-hidden="true">–</span>
+        </div>
+        <progress id="service-progress" max="100" value="0"></progress>
+      </div>
+    </section>
+
+    <section class="finances" aria-label="Finanzen">
+      <dl class="finance-metrics">
+        <div class="metric">
+          <dt>Abfindung</dt>
+          <dd class="metric-value" id="abfindung-current">–</dd>
+        </div>
+        <div class="metric">
+          <dt>BFD-Budget</dt>
+          <dd class="metric-value" id="bfd-current">–</dd>
+        </div>
+        <div class="metric">
+          <dt>Übergangs&shy;gebührnisse 75&nbsp;%</dt>
+          <dd class="metric-value" id="ugb-75-current">–</dd>
+        </div>
+        <div class="metric">
+          <dt>Übergangs&shy;gebührnisse 100&nbsp;%</dt>
+          <dd class="metric-value" id="ugb-100-current">–</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
 </body>
 </html>
